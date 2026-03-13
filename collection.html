@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>LibraTrack - My Collection</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#16439c",
+              "background-light": "#f6f6f8",
+              "background-dark": "#111621",
+            },
+            fontFamily: { display: ["Inter"] },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "1rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <script>
+      if (
+        localStorage.getItem("theme") === "dark" ||
+        (!("theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    </script>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased transition-colors duration-300"
+  >
+    <div class="flex h-screen w-full overflow-hidden">
+      <aside
+        class="hidden lg:flex w-64 flex-col border-r border-primary/10 bg-white dark:bg-slate-900 p-6 z-50 shadow-sm"
+      >
+        <div class="flex items-center gap-3 mb-10">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-md"
+          >
+            <span class="material-symbols-outlined">menu_book</span>
+          </div>
+          <h2
+            class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100"
+          >
+            LibraTrack
+          </h2>
+        </div>
+        <div class="flex flex-col gap-2">
+          <a
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-all"
+            href="dashboard.html"
+          >
+            <span class="material-symbols-outlined">grid_view</span
+            ><span class="font-medium">Dashboard</span>
+          </a>
+          <a
+            class="flex items-center gap-3 rounded-xl bg-primary px-4 py-3 text-white transition-all shadow-md shadow-primary/20"
+            href="collection.html"
+          >
+            <span
+              class="material-symbols-outlined"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >library_books</span
+            ><span class="font-medium">My Collection</span>
+          </a>
+          <a
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-all"
+            href="statistics.html"
+          >
+            <span class="material-symbols-outlined">bar_chart</span
+            ><span class="font-medium">Statistics</span>
+          </a>
+        </div>
+        <div class="mt-auto flex flex-col gap-2 pt-4">
+          <div class="mb-2 border-t border-primary/10"></div>
+          <a
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-all"
+            href="settings.html"
+          >
+            <span class="material-symbols-outlined">settings</span
+            ><span class="font-medium">Settings</span>
+          </a>
+          <button
+            id="btnLogout"
+            class="w-full flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 transition-all text-left group"
+          >
+            <span class="material-symbols-outlined group-hover:text-red-500"
+              >logout</span
+            ><span class="font-medium">Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="flex flex-1 flex-col h-screen overflow-hidden relative">
+        <header
+          class="sticky top-0 z-40 flex items-center justify-between border-b border-primary/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 lg:px-10"
+        >
+          <div class="flex items-center gap-3 lg:hidden">
+            <div
+              class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white"
+            >
+              <span class="material-symbols-outlined text-sm">menu_book</span>
+            </div>
+            <h2
+              class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100"
+            >
+              LibraTrack
+            </h2>
+          </div>
+          <div class="flex flex-1 justify-end items-center gap-4 lg:gap-8">
+            <div
+              class="hidden md:flex flex-1 max-w-md items-center rounded-xl bg-white dark:bg-slate-900 border border-primary/10 px-4 py-2.5 shadow-sm transition-all focus-within:ring-2 focus-within:ring-primary/20"
+            >
+              <span class="material-symbols-outlined text-primary/60"
+                >search</span
+              >
+              <input
+                id="searchInput"
+                class="w-full border-none bg-transparent px-2 text-sm focus:ring-0 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
+                placeholder="Search your collection..."
+                type="text"
+              />
+            </div>
+            <div class="flex items-center gap-2">
+              <div
+                class="h-10 w-10 overflow-hidden rounded-full border-2 border-primary/20 bg-cover bg-center cursor-pointer shadow-sm"
+                style="
+                  background-image: url(&quot;https://ui-avatars.com/api/?name=User&background=16439c&color=fff&quot;);
+                "
+              ></div>
+            </div>
+          </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-6 lg:p-10">
+          <div class="mx-auto max-w-6xl">
+            <div
+              class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8"
+            >
+              <div>
+                <h1
+                  class="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight"
+                >
+                  Book Collection
+                </h1>
+                <p class="mt-1 text-slate-500 dark:text-slate-400">
+                  Manage and organize your personal library.
+                </p>
+              </div>
+              <button
+                id="btnOpenAddModal"
+                class="bg-primary text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <span class="material-symbols-outlined">add</span
+                ><span>Add New Book</span>
+              </button>
+            </div>
+            <div
+              class="flex flex-wrap items-center gap-3 mb-8"
+              id="filterContainer"
+            >
+              <button
+                data-genre="all"
+                class="filter-btn px-4 py-2 rounded-full bg-primary text-white border border-primary text-sm font-medium shadow-sm transition-colors"
+              >
+                All Books
+              </button>
+              <button
+                data-genre="Fiction"
+                class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-slate-800 border border-primary/10 text-slate-700 dark:text-slate-300 text-sm font-medium hover:border-primary transition-colors shadow-sm"
+              >
+                Fiction
+              </button>
+              <button
+                data-genre="Non-Fiction"
+                class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-slate-800 border border-primary/10 text-slate-700 dark:text-slate-300 text-sm font-medium hover:border-primary transition-colors shadow-sm"
+              >
+                Non-Fiction
+              </button>
+              <button
+                data-genre="Science"
+                class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-slate-800 border border-primary/10 text-slate-700 dark:text-slate-300 text-sm font-medium hover:border-primary transition-colors shadow-sm"
+              >
+                Science
+              </button>
+            </div>
+            <div
+              id="bookGrid"
+              class="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 min-h-[300px]"
+            ></div>
+            <div
+              class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-primary/10 pt-6"
+            >
+              <p
+                class="text-sm text-slate-500 dark:text-slate-400"
+                id="paginationText"
+              >
+                Loading items...
+              </p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div
+      id="bookModalOverlay"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 transition-opacity duration-300 opacity-0 hidden"
+    >
+      <div
+        id="modalContent"
+        class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden flex flex-col transform transition-transform duration-300 scale-95 border border-slate-200 dark:border-slate-800"
+      >
+        <div
+          class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50"
+        >
+          <h3
+            id="modalTitle"
+            class="text-xl font-bold text-slate-900 dark:text-slate-100"
+          >
+            Add New Book
+          </h3>
+          <button
+            id="btnCloseTop"
+            type="button"
+            class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors rounded-full p-1 hover:bg-slate-200 dark:hover:bg-slate-700"
+          >
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="p-6 overflow-y-auto max-h-[80vh]">
+          <form id="bookForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col gap-4">
+              <label
+                class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                >Book Cover</label
+              >
+              <label
+                for="inputCover"
+                class="group relative flex flex-col items-center justify-center w-full aspect-[3/4] bg-slate-50 dark:bg-slate-800/50 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:opacity-100 hover:border-primary transition-all cursor-pointer overflow-hidden opacity-80"
+              >
+                <input
+                  type="file"
+                  id="inputCover"
+                  accept="image/*"
+                  class="hidden"
+                />
+                <img
+                  id="coverPreview"
+                  class="absolute inset-0 w-full h-full object-cover hidden z-10"
+                  src=""
+                  alt="Cover Preview"
+                />
+                <div
+                  id="coverPlaceholder"
+                  class="flex flex-col items-center text-slate-400 group-hover:text-primary transition-colors z-0"
+                >
+                  <span class="material-symbols-outlined text-4xl mb-2"
+                    >add_photo_alternate</span
+                  >
+                  <span class="text-xs font-medium text-center px-4"
+                    >Click to upload cover</span
+                  >
+                </div>
+              </label>
+            </div>
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  >Book Title</label
+                >
+                <input
+                  id="inputTitle"
+                  required
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none transition-all text-sm"
+                  placeholder="e.g. The Great Gatsby"
+                  type="text"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  >Author</label
+                >
+                <input
+                  id="inputAuthor"
+                  required
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none transition-all text-sm"
+                  placeholder="e.g. F. Scott Fitzgerald"
+                  type="text"
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label
+                    class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                    >Year</label
+                  >
+                  <input
+                    id="inputYear"
+                    required
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none transition-all text-sm"
+                    placeholder="1925"
+                    type="number"
+                  />
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label
+                    class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                    >Genre</label
+                  >
+                  <select
+                    id="inputCategory"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none transition-all appearance-none text-sm"
+                  >
+                    <option value="Fiction">Fiction</option>
+                    <option value="Non-Fiction">Non-Fiction</option>
+                    <option value="Science">Science</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Technology">Technology</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="text-sm font-semibold text-slate-700 dark:text-slate-300"
+                  >Description</label
+                >
+                <textarea
+                  id="inputDescription"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary outline-none transition-all resize-none text-sm"
+                  placeholder="Brief summary..."
+                  rows="3"
+                ></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div
+          class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-3"
+        >
+          <button
+            id="btnCancel"
+            type="button"
+            class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            id="btnSave"
+            type="submit"
+            form="bookForm"
+            class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all flex items-center gap-2"
+          >
+            <span class="material-symbols-outlined text-sm">save</span>
+            <span id="btnSaveText">Save Book</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="js/collection.js"></script>
+  </body>
+</html>

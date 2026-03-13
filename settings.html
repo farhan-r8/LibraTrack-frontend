@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>LibraTrack - Settings</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#16439c",
+              "background-light": "#f6f6f8",
+              "background-dark": "#111621",
+            },
+            fontFamily: { display: ["Inter"] },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "1rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <script>
+      if (
+        localStorage.getItem("theme") === "dark" ||
+        (!("theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    </script>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased transition-colors duration-300"
+  >
+    <div class="flex h-screen w-full overflow-hidden">
+      <aside
+        class="hidden lg:flex w-64 flex-col border-r border-primary/10 bg-white dark:bg-slate-900 p-6 z-50 shadow-sm"
+      >
+        <div class="flex items-center gap-3 mb-10">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-md"
+          >
+            <span class="material-symbols-outlined">menu_book</span>
+          </div>
+          <h2
+            class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100"
+          >
+            LibraTrack
+          </h2>
+        </div>
+        <div class="flex flex-col gap-2">
+          <a
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-all"
+            href="dashboard.html"
+          >
+            <span class="material-symbols-outlined">grid_view</span
+            ><span class="font-medium">Dashboard</span>
+          </a>
+          <a
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-all"
+            href="collection.html"
+          >
+            <span class="material-symbols-outlined">library_books</span
+            ><span class="font-medium">My Collection</span>
+          </a>
+          <a
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-primary/5 hover:text-primary transition-all"
+            href="statistics.html"
+          >
+            <span class="material-symbols-outlined">bar_chart</span
+            ><span class="font-medium">Statistics</span>
+          </a>
+        </div>
+        <div class="mt-auto flex flex-col gap-2 pt-4">
+          <div class="mb-2 border-t border-primary/10"></div>
+          <a
+            class="flex items-center gap-3 rounded-xl bg-primary px-4 py-3 text-white transition-all shadow-md shadow-primary/20"
+            href="settings.html"
+          >
+            <span
+              class="material-symbols-outlined"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >settings</span
+            ><span class="font-medium">Settings</span>
+          </a>
+          <button
+            id="btnLogout"
+            class="w-full flex items-center gap-3 rounded-xl px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 transition-all text-left group"
+          >
+            <span class="material-symbols-outlined group-hover:text-red-500"
+              >logout</span
+            ><span class="font-medium">Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="flex flex-1 flex-col h-screen overflow-hidden relative">
+        <header
+          class="sticky top-0 z-40 flex items-center justify-between border-b border-primary/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 lg:px-10"
+        >
+          <div class="flex items-center gap-3 lg:hidden">
+            <div
+              class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white"
+            >
+              <span class="material-symbols-outlined text-sm">menu_book</span>
+            </div>
+            <h2
+              class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100"
+            >
+              LibraTrack
+            </h2>
+          </div>
+          <div class="flex flex-1 justify-end items-center gap-4 lg:gap-8">
+            <div
+              class="hidden md:flex flex-1 max-w-md items-center rounded-xl bg-white dark:bg-slate-900 border border-primary/10 px-4 py-2.5 shadow-sm transition-all focus-within:ring-2 focus-within:ring-primary/20"
+            >
+              <span class="material-symbols-outlined text-primary/60"
+                >search</span
+              >
+              <input
+                class="w-full border-none bg-transparent px-2 text-sm focus:ring-0 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
+                placeholder="Search your collection..."
+                type="text"
+              />
+            </div>
+            <div class="flex items-center gap-2">
+              <div
+                class="h-10 w-10 overflow-hidden rounded-full border-2 border-primary/20 bg-cover bg-center cursor-pointer shadow-sm"
+                style="
+                  background-image: url(&quot;https://ui-avatars.com/api/?name=User&background=16439c&color=fff&quot;);
+                "
+              ></div>
+            </div>
+          </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-6 lg:p-10">
+          <div class="mx-auto max-w-4xl">
+            <div class="mb-10">
+              <h1
+                class="text-3xl font-black tracking-tight text-slate-900 dark:text-slate-100 mb-2"
+              >
+                Settings
+              </h1>
+              <p class="text-slate-500 dark:text-slate-400">
+                Manage your application preferences.
+              </p>
+            </div>
+            <section class="mb-12">
+              <div
+                class="bg-white dark:bg-slate-800/50 rounded-xl border border-primary/10 overflow-hidden shadow-sm"
+              >
+                <div class="p-6 flex items-center justify-between">
+                  <div class="flex gap-4 items-center">
+                    <div
+                      class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary"
+                    >
+                      <span class="material-symbols-outlined">dark_mode</span>
+                    </div>
+                    <div>
+                      <h3
+                        class="font-bold text-slate-900 dark:text-slate-100 text-sm"
+                      >
+                        Dark Mode
+                      </h3>
+                      <p
+                        class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"
+                      >
+                        Switch between light and dark themes.
+                      </p>
+                    </div>
+                  </div>
+                  <label
+                    class="relative inline-flex items-center cursor-pointer"
+                  >
+                    <input
+                      id="toggleDarkMode"
+                      type="checkbox"
+                      class="sr-only peer"
+                    />
+                    <div
+                      class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"
+                    ></div>
+                  </label>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="js/settings.js"></script>
+  </body>
+</html>
